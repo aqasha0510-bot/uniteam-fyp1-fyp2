@@ -14,4 +14,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/activity-logs', [ActivityLogController::class, 'index']);
     Route::match(['put', 'patch', 'delete'], '/activity-logs/{id}', [ActivityLogController::class, 'blockedMutation']);
+
+    Route::post('/tasks', [\App\Http\Controllers\Api\TaskController::class, 'store']);
+    Route::post('/tasks/{task}/acknowledge', [\App\Http\Controllers\Api\TaskController::class, 'acknowledge']);
+    Route::patch('/tasks/{task}/status', [\App\Http\Controllers\Api\TaskController::class, 'updateStatus']);
 });
