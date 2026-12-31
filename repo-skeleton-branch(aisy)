@@ -1,0 +1,4 @@
+git fetch origin
+git checkout chore/repo-skeleton
+git pull origin chore/repo-skeleton
+git checkout -b feat/mod1-auth-mod5-activity-logs
