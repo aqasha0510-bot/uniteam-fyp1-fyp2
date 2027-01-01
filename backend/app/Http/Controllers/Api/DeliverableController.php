@@ -73,12 +73,13 @@ class DeliverableController extends Controller
             'notes' => $validated['notes'] ?? null,
         ]);
 
-        $activityLogger->record(
+        $activityLogger->log(
             $request->user()->id,
             'deliverable.revision_uploaded',
-            Deliverable::class,
-            $deliverable->id,
+            "Uploaded revision v{$nextVersion} for deliverable #{$deliverable->id}",
             [
+                'project_id' => $deliverable->project_id,
+                'deliverable_id' => $deliverable->id,
                 'revision_id' => $revision->id,
                 'version_number' => $nextVersion,
                 'has_file' => $filePath !== null,
